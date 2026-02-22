@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn Locket Gold</title>
+    <style>
+        :root {
+            --primary-color: #f39c12; /* Vàng Gold */
+            --bg-color: #000000;
+            --card-bg: #121212;
+            --text-color: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        /* Thanh tiến trình */
+        .header-box { margin-bottom: 20px; position: sticky; top: 0; background: var(--bg-color); padding: 10px 0; z-index: 100; }
+        .progress-bar {
+            background: #333;
+            border-radius: 10px;
+            height: 6px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        #progress-fill {
+            background: linear-gradient(90deg, #f39c12, #f1c40f);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        #step-label { font-size: 13px; font-weight: bold; color: var(--primary-color); text-transform: uppercase; }
+
+        /* Khối các bước */
+        .step {
+            display: none;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid #222;
+            animation: fadeIn 0.4s ease;
+            margin-bottom: 20px;
+        }
+        .step.active { display: block; }
+
+        h2 { margin-top: 0; color: var(--primary-color); font-size: 1.4rem; }
+        p { font-size: 15px; color: #ccc; line-height: 1.5; margin-bottom: 20px; }
+
+        /* Grid ảnh: Tối đa 2 ảnh */
+        .img-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .img-single {
+            width: 80%;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .step img {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        /* Nút điều hướng */
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        button {
+            flex: 1;
+            padding: 16px;
+            border-radius: 15px;
+            border: none;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-prev { background: #2c2c2e; color: #fff; }
+        .btn-next { background: var(--primary-color); color: #000; }
+        button:disabled { opacity: 0.1; cursor: not-allowed; }
+        button:active { transform: scale(0.98); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <h1 style="font-size: 20px; margin: 0 0 5px 0;">Nâng cấp Locket Gold 👑</h1>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <span id="step-label">Bước 1 / 16</span>
+    </div>
+
+    <div id="steps-container"></div>
+
+    <div class="buttons">
+        <button id="btnPrev" class="btn-prev" onclick="changeStep(-1)">Quay lại</button>
+        <button id="btnNext" class="btn-next" onclick="changeStep(1)">Tiếp theo →</button>
+    </div>
+</div>
+
+<script>
+    const totalSteps = 16;
+    const stepsContainer = document.getElementById('steps-container');
+    
+    // 1. Tạo HTML cho các bước
+    function buildSteps() {
+        let imgIndex = 1;
+        for (let i = 1; i <= totalSteps; i++) {
+            const stepDiv = document.createElement('div');
+            stepDiv.className = `step ${i === 1 ? 'active' : ''}`;
+            
+            let imagesHTML = "";
+            if (i < 16) {
+                // Bước 1-15: Mỗi bước 2 ảnh
+                imagesHTML = `
+                    <div class="img-grid-2">
+                        <img src="${imgIndex}.jpg" alt="Ảnh ${imgIndex}">
+                        <img src="${imgIndex + 1}.jpg" alt="Ảnh ${imgIndex + 1}">
+                    </div>`;
+                imgIndex += 2;
+            } else {
+                // Bước 16: 1 ảnh cuối
+                imagesHTML = `<img src="${imgIndex}.jpg" class="img-single" alt="Ảnh ${imgIndex}">`;
+            }
+
+            stepDiv.innerHTML = `
+                <h2>Bước ${i}</h2>
+                <p>${getStepText(i)}</p>
+                ${imagesHTML}
+            `;
+            stepsContainer.appendChild(stepDiv);
+        }
+    }
+
+    // Nội dung hướng dẫn (Bạn có thể sửa lại nội dung này)
+    function getStepText(step) {
+        const texts = [
+            "Truy cập web <b>sweep.id.vn</b> và nhấn <b>Website</b>.",
+            "Tải <b>File</b> và truy cập vào <b>Shadowrocket</b>.",
+            "Nhấn vào nút <b>Cấu hình</b> bên dưới và nhấn vào biểu tượng ℹ️.",
+            "Nhấn vào <b>Giải mã HTTPS</b> và <b>Bật tính năng</b> HTTPS Decryption (Giải mã HTTPS).",
+            "<b>Tạo chứng chỉ CA mới</b> ➜ Bấm tiếp <b>Tạo chứng chỉ CA mới</b>.",
+            "Nhấn <b> Cài đặt chứng chỉ CA vào hệ thống</b> ➜ Bấm vào nút <b>Cho phép</b> để cài đặt chứng chỉ CA.",
+            "Vào cài đặt ➜ <b> Đã tải về hồ sơ</b> ➜ Nhấn vào nút <b>Cài đặt</b>.",
+            "Bấm nút<b> Cài đặt</b> ➜ Bấm nút<b> Xong</b>.",
+            "Vào Cài đặt chung ➜ Giới thiệu ➜ Cài đặt tin cậy chứng chỉ..",
+            "Bật <b>Tin cậy</b> lên và thoát ra vào lại app <b>Shadowrocket</b> bấm nút <b>Đóng</b>.",
+            "Bấm nút <b>✔</b> và bấm nút <b>✔</b> để hoàn tất cài đặt.",
+            "Bấm nút <b><</b> để quay lại và bấm vào <b>Nhà</b> bên góc dưới.",
+            "Bật nút <b>Kết nối</b> và bấm <b>Kết nối</b>.",
+            "Bấm nút <b>OK</b> và bấm <b>Cho phép</b> xem thứ bật kết nối VPN (Gạt công tắc sang màu vàng/xanh) đã kết nối chưa.",
+            "Mở app <b>Locket</b> trên màn hình chính của iPhone và bấm vào <b>avatar</b> bên góc trái trên cùng để xem đã lên <b>Locket Gold</b> hay chưa.",
+            "Tận hưởng tính năng <b>Locket Gold vĩnh viễn!</b>"
+        ];
+        return texts[step - 1] || "Tiếp tục thực hiện theo ảnh hướng dẫn.";
+    }
+
+    buildSteps();
+
+    // 2. Điều hướng
+    let currentIdx = 0;
+    const allSteps = document.querySelectorAll('.step');
+    const fill = document.getElementById('progress-fill');
+    const label = document.getElementById('step-label');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+
+    function updateUI() {
+        allSteps.forEach((s, i) => s.classList.toggle('active', i === currentIdx));
+        
+        // Cập nhật Progress
+        const progress = ((currentIdx + 1) / totalSteps) * 100;
+        fill.style.width = progress + "%";
+        label.innerText = `Bước ${currentIdx + 1} / ${totalSteps}`;
+        
+        // Trạng thái nút
+        btnPrev.disabled = (currentIdx === 0);
+        
+        if (currentIdx === totalSteps - 1) {
+            btnNext.innerText = "Hoàn thành ✅";
+            btnNext.style.background = "#28a745";
+            btnNext.style.color = "#fff";
+        } else {
+            btnNext.innerText = "Tiếp theo →";
+            btnNext.style.background = "#f39c12";
+            btnNext.style.color = "#000";
+        }
+
+        // Cuộn lên đầu
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeStep(n) {
+        currentIdx += n;
+        if (currentIdx >= totalSteps) {
+            alert("Chúc mừng! Bạn đã cài đặt thành công Locket Gold.");
+            currentIdx = totalSteps - 1;
+            return;
+        }
+        updateUI();
+    }
+
+    document.addEventListener('DOMContentLoaded', updateUI);
+</script>
+
+</body>
+</html>
